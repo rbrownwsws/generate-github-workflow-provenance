@@ -1,0 +1,28 @@
+# $schema=https://www.schemastore.org/github-action.json
+name: "Generate GitHub Workflow Provenance"
+description: Generates an unsigned in-toto statement containing an SLSA build provenance predicate with a GitHub Actions Workflow buildType
+
+inputs:
+  subject-file:
+    description: Path to file that you want generate the provenance statement for
+    required: true
+  output-file:
+    description: Path to file to output the provenance statement to
+    required: true
+
+runs:
+  using: "composite"
+
+  steps:
+    - name: Generate provenance
+      shell: bash
+      env:
+        JOB_WORKFLOW_REF: ${{ job.workflow_ref }}
+        SUBJECT_FILE: ${{ inputs.subject-file }}
+        OUTPUT_FILE: ${{ inputs.output-file }}
+      run: |
+        set -euo pipefail
+
+        SCRIPT="${GITHUB_ACTION_PATH}/generate-provenance-statement.sh"
+        chmod +x "${SCRIPT}"
+        "${SCRIPT}"
