@@ -23,7 +23,7 @@ WORKFLOW_PATH="${WORKFLOW_PATH%@${GITHUB_REF}}"
 
 jq \
   --null-input \
-  --from-file "./github-workflow-provenance.jq" \
+  --from-file "${GITHUB_ACTION_PATH}/github-workflow-provenance.jq" \
   --arg subject_name "${SUBJECT_NAME}" \
   --arg subject_sha256 "${SUBJECT_SHA256}" \
   --arg workflow_ref "${GITHUB_REF}" \
